@@ -35,10 +35,38 @@ const FLASHCARDS = [
   { cat: "malacca", front: "Piraterie à Malacca", back: "Fléau difficile à endiguer : les populations pauvres des pays riverains profitent des opportunités géographiques pour attaquer les navires." },
   { cat: "chiffres", front: "Chiffres clés du détroit de Malacca", back: "800 km de long, 50 km de large, peu profond ; 1/6ᵉ du trafic mondial ; 231 passages par jour (un navire toutes les 8 minutes)." },
   { cat: "malacca", front: "États riverains et Malacca Strait Patrols", back: "Indonésie (Sumatra), Malaisie et Singapour. Patrouilles coordonnées des 4 riverains (avec la Thaïlande), soutenues par les États-Unis, le Japon, la Chine et l'Inde." },
-  { cat: "malacca", front: "Le canal de Kra", back: "Projet chinois de canal en Thaïlande, dans le cadre des Nouvelles routes de la soie, pour échapper à la dépendance et à la saturation du détroit de Malacca." }
+  { cat: "malacca", front: "Le canal de Kra", back: "Projet chinois de canal en Thaïlande, dans le cadre des Nouvelles routes de la soie, pour échapper à la dépendance et à la saturation du détroit de Malacca." },
+  { cat: "notions", front: "Ligne des neuf traits", back: "Tracé cartographique utilisé par la Chine pour revendiquer 80 à 90 % de la mer de Chine méridionale, englobant des archipels disputés et une grande partie des ZEE voisines." },
+  { cat: "notions", front: "Paracels et Spratleys", back: "Archipels disputés de la mer de Chine méridionale : les posséder permet d'étendre sa ZEE (Convention de Montego Bay). Revendiqués par la Chine, le Vietnam, Taïwan, les Philippines, la Malaisie et Brunei." },
+  { cat: "chiffres", front: "Mer de Chine : chiffres clés", back: "15 millions de barils de pétrole/jour qui y transitent ; 15 % de la production mondiale de ressources halieutiques ; 5 États en litige ; îlots artificiels construits par la Chine." },
+  { cat: "notions", front: "Nouvelles routes de la soie (BRI)", back: "Projet stratégique chinois lancé en 2013 par Xi Jinping ('le projet du siècle') : relier la Chine à l'Europe par des corridors terrestres et maritimes. Belt and Road Initiative depuis 2017 (ex-OBOR)." },
+  { cat: "chiffres", front: "BRI : chiffres clés", back: "Plus de 68 pays, 4,4 milliards d'habitants, près de 40 % du PIB mondial. Financement notamment par la BAII (Banque asiatique d'investissement pour les infrastructures)." },
+  { cat: "notions", front: "Objectifs des Nouvelles routes de la soie", back: "Accroître les exportations (surcapacité industrielle), sécuriser/diversifier l'énergie, intégrer le Xinjiang, étendre l'influence en Asie centrale et affirmer la puissance chinoise ('Chine-Monde')." },
+  { cat: "chiffres", front: "Arctique : deux nouvelles routes", back: "Le réchauffement climatique fait reculer la banquise : passage du Nord-Est (côtes russes) et passage du Nord-Ouest (archipel canadien) réduisent la distance Europe-Asie." },
+  { cat: "notions", front: "Route de la soie polaire", back: "Stratégie de la Chine, non riveraine de l'Arctique, pour y développer son influence économique et stratégique (investissements, rapprochement avec la Russie)." },
+  { cat: "notions", front: "Conseil de l'Arctique", back: "Créé en 1996 pour favoriser la coopération entre les États riverains ; fragilisé depuis la guerre en Ukraine (2022) entre la Russie et les puissances occidentales." },
+  { cat: "notions", front: "Les 3 visions de l'Arctique", back: "Utilitariste (Russie, États-Unis sous Trump), prudentielle (Norvège, Canada, Islande), conservationniste (UE et ONG comme Greenpeace)." },
+  { cat: "notions", front: "Litige du passage du Nord-Ouest", back: "Le Canada le considère comme ses eaux intérieures, les États-Unis comme un détroit international. En 2007, la Russie a planté un drapeau au fond de l'océan sous le pôle Nord." }
 ];
 
 const QUIZZES = {
+  tensions: {
+    title: "🔥 Quiz 4 — Mer de Chine, routes de la soie, Arctique",
+    questions: [
+      { q: "Quelle part de la mer de Chine méridionale la Chine revendique-t-elle par la ligne des neuf traits ?", a: ["Environ 30 à 40 %", "Environ 50 %", "Environ 80 à 90 %", "100 %"], c: 2 },
+      { q: "Quels archipels disputés sont au cœur des tensions en mer de Chine ?", a: ["Les Galápagos et les Malouines", "Les Paracels et les Spratleys", "Les Cyclades et les Baléares", "Les Açores et les Canaries"], c: 1 },
+      { q: "Combien de barils de pétrole par jour transitent en mer de Chine ?", a: ["1,5 million", "5 millions", "15 millions", "50 millions"], c: 2 },
+      { q: "Quelle part de la production mondiale de ressources halieutiques représente la mer de Chine ?", a: ["5 %", "15 %", "50 %", "80 %"], c: 1 },
+      { q: "Pourquoi les archipels sont-ils si convoités ?", a: ["Pour leur tourisme", "Leur possession permet d'étendre sa ZEE", "Pour leurs villes historiques", "Pour leur pétrole uniquement"], c: 1 },
+      { q: "Qu'est-ce que la BRI (Belt and Road Initiative) ?", a: ["Une organisation de défense asiatique", "Le projet chinois des Nouvelles routes de la soie lancé en 2013", "Un accord de libre-échange européen", "Le nom du port de Shanghai"], c: 1 },
+      { q: "Combien de pays et de habitants regroupent les Nouvelles routes de la soie ?", a: ["68 pays, 4,4 milliards d'habitants", "28 pays, 500 millions d'habitants", "150 pays, 7 milliards d'habitants", "12 pays, 1 milliard d'habitants"], c: 0 },
+      { q: "Quelle institution finance majoritairement les infrastructures de la BRI ?", a: ["La BCE", "Le FMI", "La Banque mondiale", "La BAII (Banque asiatique d'investissement pour les infrastructures)"], c: 3 },
+      { q: "Quels événements ouvrent de nouvelles routes maritimes en Arctique ?", a: ["La fonte de la banquise liée au réchauffement climatique", "La construction de canaux", "La fin des tempêtes polaires", "L'arrivée de navires brise-glace uniquement"], c: 0 },
+      { q: "Comment s'appelle la stratégie chinoise en Arctique ?", a: ["La route de la soie polaire", "L'axe arctique", "Le corridor boréal", "Le passage impérial"], c: 0 },
+      { q: "Quel pays considère le passage du Nord-Ouest comme ses eaux intérieures ?", a: ["La Russie", "Le Canada", "Les États-Unis", "Le Danemark"], c: 1 },
+      { q: "Quelle institution créée en 1996 favorise la coopération arctique ?", a: ["L'OTAN", "L'ASEAN", "Le Conseil de l'Arctique", "L'ONU Environnement"], c: 2 }
+    ]
+  },
   mondialisation: {
     title: "🌍 Quiz 1 — Mondialisation & maritimisation",
     questions: [

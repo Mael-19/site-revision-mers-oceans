@@ -206,6 +206,21 @@ main { max-width: 1100px; margin: 0 auto; padding: 1.6rem 1rem 3rem; }
 .legend-details ol { padding-left: 1.4rem; margin-top: .5rem; }
 .legend-details ul { margin-top: .3rem; }
 
+/* ---------- Liens vidéo ---------- */
+.video-link {
+  display: block;
+  background: linear-gradient(120deg, var(--deep-2), var(--ocean));
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  padding: .85rem 1.2rem;
+  border-radius: 12px;
+  margin: .6rem 0 1.2rem;
+  box-shadow: var(--shadow);
+  transition: transform .15s, filter .15s;
+}
+.video-link:hover { transform: translateX(4px); filter: brightness(1.12); }
+
 /* ---------- Toolbar / filtres ---------- */
 .toolbar { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: .6rem; }
 .toolbar h2 { color: var(--deep-2); }
