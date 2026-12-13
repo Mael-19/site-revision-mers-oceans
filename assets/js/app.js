@@ -368,6 +368,31 @@ function startGame(id) {
   box.querySelectorAll(".game-col").forEach(col => col.addEventListener("click", handleClick));
 }
 
+/* ---------- Notes de vidéos (localStorage) ---------- */
+const NOTES_KEY = "notes_videos_mers_oceans_v1";
+let videoNotes = {};
+try { videoNotes = JSON.parse(localStorage.getItem(NOTES_KEY) || "{}"); } catch (e) { videoNotes = {}; }
+
+function initVideoNotes() {
+  document.querySelectorAll(".video-notes").forEach(ta => {
+    const key = ta.dataset.notekey;
+    if (videoNotes[key]) ta.value = videoNotes[key];
+    let saveTimer = null;
+    ta.addEventListener("input", () => {
+      videoNotes[key] = ta.value;
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        localStorage.setItem(NOTES_KEY, JSON.stringify(videoNotes));
+        const status = document.querySelector(`[data-statusfor="${key}"]`);
+        if (status) {
+          status.textContent = "✔ Enregistré";
+          setTimeout(() => { status.textContent = ""; }, 1800);
+        }
+      }, 500);
+    });
+  });
+}
+
 /* ---------- Init ---------- */
 document.getElementById("badgeCards").textContent = FLASHCARDS.length;
 document.getElementById("badgeQuiz").textContent = Object.keys(QUIZZES).length;
@@ -375,3 +400,4 @@ renderCards();
 renderQuizChooser();
 renderGameChooser();
 renderXP();
+initVideoNotes();
